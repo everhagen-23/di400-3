@@ -99,11 +99,33 @@
 
  <hr/>
 <div id="footer">
+    
 <ul class="foot">
     <li><a href="https://github.com/everhagen-23/di400-3">GitHub</a></li>
     <li><a href="">Contact Me</a></li>
     <li><a href="index.html">Home</a></li>
 </ul>
+<strong>Page last updated:</strong>
+
+  <time class="fmt-date" datetime="2026-11-10T10:24:53-05:00">2026-11-10T10:24:53-05:00</time>
+
+&middot;
+<strong>Site last built:</strong>
+<time class="fmt-date" datetime="2026-12-01T18:58:06.334Z">2026-12-01T18:58:06.334Z</time>
+
+<is-land on:visible>
+  <template data-island>
+    <script type="module">
+      const fmt = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+      document.querySelectorAll("time.fmt-date").forEach((el) => {
+        el.textContent = fmt.format(new Date(el.getAttribute("datetime")));
+      });
+    </script>
+  </template>
+</is-land>
 </div>
 
 

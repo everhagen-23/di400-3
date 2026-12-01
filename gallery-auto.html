@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+     <meta charset="UTF-8">
+     <meta name="viewport"
+           content="width=device-width,
+           user-scalable=no,
+           initial-scale=1.0,
+           maximum-scale=1.0,
+           minimum-scale=1.0">
+     <meta http-equiv="X-UA-Compatible"
+           content="ie=edge">
+     <title>Gallery (automatic)</title>
+     <link rel="stylesheet" href="css/style.css">
+     <script type="module" src="./js/is-land.js"></script>
+     <script type="module" src="js/is-land.js"></script>
+</head>
+<body>
+ <head>
+<link rel="stylesheet" href="https://use.typekit.net/crc6hge.css">
+
+</head>
+<nav>
+    <a href="index.html">Home</a> | <a href="game.html">Game</a> | <a href="guide.html">Writeup</a> | <a href="edutools.html">EduTools</a>
+</nav>
+
+
+ <h1>Gallery (automatic)</h1>
+ <h2></h2>
+
+    <p>Please press a button to choose a topical set of images.</p>
+
+
+<is-land on:visible>
+  <div id="gallery" v-scope="{ active: 'all' }">
+    <div class="filters">
+      <button @click="active = 'all'" :class="{ on: active === 'all' }" :aria-pressed="active === 'all'">All</button>
+      
+      <button @click="active = 'gamebox'" :class="{ on: active === 'gamebox' }" :aria-pressed="active === 'gamebox'">gamebox</button>
+      
+      <button @click="active = 'gamecaps'" :class="{ on: active === 'gamecaps' }" :aria-pressed="active === 'gamecaps'">gamecaps</button>
+      
+      <button @click="active = 'gameplat'" :class="{ on: active === 'gameplat' }" :aria-pressed="active === 'gameplat'">gameplat</button>
+      
+    </div>
+    <p aria-live="polite">Showing: <span v-text="active"></span></p>
+    
+    <section class="topic" v-show="active === 'all' || active === 'gamebox'">
+      <h3>gamebox</h3>
+      <div class="row">
+        
+        <figure>
+          <img src="img/gamebox/WITWICS.jpeg" alt="WITWICS">
+          <figcaption>WITWICS</figcaption>
+        </figure>
+        
+        <figure>
+          <img src="img/gamebox/simcity.jpeg" alt="simcity">
+          <figcaption>simcity</figcaption>
+        </figure>
+        
+      </div>
+    </section>
+    
+    <section class="topic" v-show="active === 'all' || active === 'gamecaps'">
+      <h3>gamecaps</h3>
+      <div class="row">
+        
+        <figure>
+          <img src="img/gamecaps/WITWICS.png" alt="WITWICS">
+          <figcaption>WITWICS</figcaption>
+        </figure>
+        
+        <figure>
+          <img src="img/gamecaps/simcity.jpeg" alt="simcity">
+          <figcaption>simcity</figcaption>
+        </figure>
+        
+      </div>
+    </section>
+    
+    <section class="topic" v-show="active === 'all' || active === 'gameplat'">
+      <h3>gameplat</h3>
+      <div class="row">
+        
+        <figure>
+          <img src="img/gameplat/itch.png" alt="itch">
+          <figcaption>itch</figcaption>
+        </figure>
+        
+        <figure>
+          <img src="img/gameplat/steam.jpeg" alt="steam">
+          <figcaption>steam</figcaption>
+        </figure>
+        
+      </div>
+    </section>
+    
+  </div>
+
+  <template data-island>
+    <script type="module">
+      import { createApp } from './js/petite-vue.js'
+      createApp().mount('#gallery')
+    </script>
+  </template>
+</is-land>
+
+ <hr/>
+<div id="footer">
+    
+<ul class="foot">
+    <li><a href="https://github.com/everhagen-23/di400-3">GitHub</a></li>
+    <li><a href="">Contact Me</a></li>
+    <li><a href="index.html">Home</a></li>
+</ul>
+<strong>Page last updated:</strong>
+
+  <time class="fmt-date" datetime="2026-11-17T10:09:15-05:00">2026-11-17T10:09:15-05:00</time>
+
+&middot;
+<strong>Site last built:</strong>
+<time class="fmt-date" datetime="2026-12-01T18:58:06.334Z">2026-12-01T18:58:06.334Z</time>
+
+<is-land on:visible>
+  <template data-island>
+    <script type="module">
+      const fmt = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+      document.querySelectorAll("time.fmt-date").forEach((el) => {
+        el.textContent = fmt.format(new Date(el.getAttribute("datetime")));
+      });
+    </script>
+  </template>
+</is-land>
+</div>
+
+
+</body>
+</html>
