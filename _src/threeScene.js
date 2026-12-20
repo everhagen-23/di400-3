@@ -1,4 +1,6 @@
 import * as THREE from "three";
+/* ebb: You need to import Orbit Controls ot use them! */
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(
@@ -14,7 +16,8 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 document.body.appendChild(renderer.domElement);
 
-const planeGeometry = new THREE.PlaneBufferGeometry(2000, 2000, 8, 8);
+/* ebb: This code was outdated! probably from Mia's old tutorial: const planeGeometry = new THREE.PlaneBufferGeometry(2000, 2000, 8, 8); */
+const planeGeometry = new THREE.PlaneGeometry(2000, 2000, 8, 8);
 const planeMaterial = new THREE.MeshPhongMaterial({ color: 0xcccccc });
 const plane = new THREE.Mesh(planeGeometry, planeMaterial);
 plane.rotateX(-Math.PI / 2);
@@ -36,7 +39,7 @@ scene.add(dirLight1);
 const ambientLight = new THREE.AmbientLight(0x444444);
 scene.add(ambientLight);
 
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
 
 const animate = function () {
   requestAnimationFrame(animate);

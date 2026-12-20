@@ -3,6 +3,7 @@ const esbuild = require("esbuild");
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("_src/_includes/");
   eleventyConfig.addPassthroughCopy("./_src/css/");
+  eleventyConfig.addPassthroughCopy("./_src/img/");
   // Bundle Three.js before every 11ty build
   eleventyConfig.on("eleventy.before", async () => {
     await esbuild.build({
